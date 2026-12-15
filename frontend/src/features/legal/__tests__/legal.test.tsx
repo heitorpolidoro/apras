@@ -51,6 +51,17 @@ describe("renderMarkdown", () => {
     expect(screen.getByRole("cell", { name: "c2" })).toBeDefined();
   });
 
+  it("reads underscore emphasis, the spelling Prettier writes", () => {
+    inRouter(
+      <div>
+        {renderMarkdown("Copiar em massa (_scraping_), snake_case_word.")}
+      </div>,
+    );
+
+    expect(screen.getByText("scraping").tagName).toBe("EM");
+    expect(screen.getByText(/snake_case_word/)).toBeDefined();
+  });
+
   it("highlights the fields still to be filled in", () => {
     inRouter(<div>{renderMarkdown("Contato: [PREENCHER: e-mail].")}</div>);
 

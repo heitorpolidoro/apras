@@ -9,7 +9,8 @@ import { Link } from "react-router-dom";
  * the text that was reviewed. Pulling in a full Markdown library for two
  * static pages was not worth a new dependency, so this handles exactly the
  * subset the documents use: `#`/`##`/`###` headings, paragraphs, `-` and `1.`
- * lists, pipe tables, `**bold**`, `*italic*` and `[text](href)` links.
+ * lists, pipe tables, `**bold**`, `*italic*` / `_italic_` (Prettier rewrites the first into
+ * the second) and `[text](href)` links.
  *
  * `[PREENCHER: …]` markers (fields the operator still has to fill in) are
  * rendered highlighted, so a page published before they are filled is
@@ -17,7 +18,7 @@ import { Link } from "react-router-dom";
  */
 
 const INLINE =
-  /(\[PREENCHER[^\]]*\])|\*\*(.+?)\*\*|\*(.+?)\*|\[([^\]]+)\]\(([^)]+)\)/g;
+  /(\[PREENCHER[^\]]*\])|\*\*(.+?)\*\*|\*(.+?)\*|(?<!\w)_(.+?)_(?!\w)|\[([^\]]+)\]\(([^)]+)\)/g;
 
 export function renderInline(text: string, keyPrefix = "i"): React.ReactNode[] {
   const nodes: React.ReactNode[] = [];
@@ -27,7 +28,9 @@ export function renderInline(text: string, keyPrefix = "i"): React.ReactNode[] {
     const start = match.index ?? 0;
     if (start > last) nodes.push(text.slice(last, start));
     const key = `${keyPrefix}-${index++}`;
-    const [, placeholder, bold, italic, linkText, href] = match;
+    const [, placeholder, bold, starItalic, underscoreItalic, linkText, href] =
+      match;
+    const italic = starItalic ?? underscoreItalic;
     if (placeholder) {
       nodes.push(
         <mark
