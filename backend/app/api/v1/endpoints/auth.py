@@ -7,8 +7,9 @@ from fastapi.security import OAuth2PasswordRequestForm
 from sqlmodel import Session, select
 
 from app.api import deps as api_deps
-from app.core import mail, security
+from app.core import clock, mail, security
 from app.core.config import settings
+from app.core.legal import TERMS_VERSION
 from app.core.limiter import limiter
 from app.db import get_session
 from app.models.tenant import DEFAULT_TENANT_ID, UserTenantLink
@@ -18,7 +19,7 @@ from app.schemas.token import (
     ResetPasswordRequest,
     Token,
 )
-from app.schemas.user import UserCreate, UserMeRead, UserRead
+from app.schemas.user import SignupRequest, UserMeRead, UserRead
 from app.services.resident_service import ResidentService
 from app.services.tenant_service import TenantService
 
@@ -32,7 +33,7 @@ router = APIRouter()
 )
 def signup(
     session: Annotated[Session, Depends(get_session)],
-    user_in: UserCreate,
+    user_in: SignupRequest,
 ) -> User:
     """Create new user.
 
@@ -60,6 +61,8 @@ def signup(
         full_name=user_in.full_name,
         hashed_password=security.get_password_hash(user_in.password),
         cpf=user_in.cpf,
+        terms_version=TERMS_VERSION,
+        terms_accepted_at=clock.db_now(),
         # Zero roles and inactive (IAM F5, APRAS-49 §8.3). Signup used to
         # force the `GUEST` enum value *and* `is_active=False`, which said the same
         # thing twice: no permissions until an administrator acts. With the

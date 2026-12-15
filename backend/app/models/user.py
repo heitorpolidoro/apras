@@ -3,6 +3,7 @@
 from typing import TYPE_CHECKING
 from uuid import UUID, uuid4
 
+from pydantic import NaiveDatetime
 from sqlalchemy import text
 from sqlmodel import Field, Relationship, SQLModel
 
@@ -24,6 +25,11 @@ class User(SQLModel, table=True):
     cpf: str = Field(unique=True, index=True)
     phone: str | None = Field(default=None)
     address: str | None = Field(default=None)
+    # Which version of the Terms of Use and Privacy Policy this account
+    # accepted, and when (`app/core/legal.py`). `NULL` on an account created
+    # before acceptance was recorded: it never accepted anything.
+    terms_version: str | None = Field(default=None)
+    terms_accepted_at: NaiveDatetime | None = Field(default=None)
     # Global, install-wide administrator (APRAS-47). The counterpart of
     # `user_tenant_link.is_tenant_admin`, which is the same power scoped to
     # one tenant (APRAS-43). `server_default` mirrors `is_tenant_admin`'s, and

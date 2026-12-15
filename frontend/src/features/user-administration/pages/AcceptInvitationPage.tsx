@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { acceptInvitation, previewInvitation } from "../../../api/invitations";
 import { parseApiError } from "../../../api/errors";
 import { useAuth } from "../context/AuthContext";
+import TermsAcceptanceCheckbox from "../../legal/components/TermsAcceptanceCheckbox";
 import type {
   InvitationAccept,
   InvitationPreview,
@@ -42,12 +43,7 @@ import type {
  * (APRAS-71 D4 sets the old row's `expires_at` to now).
  */
 type Terminal =
-  | "missingLink"
-  | "invalid"
-  | "expired"
-  | "used"
-  | "linked"
-  | "error";
+  "missingLink" | "invalid" | "expired" | "used" | "linked" | "error";
 
 const statusOf = (error: unknown): number | undefined =>
   (error as { response?: { status?: number } })?.response?.status;
@@ -87,6 +83,7 @@ const AcceptInvitationPage: React.FC = () => {
   const [cpf, setCpf] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [acceptTerms, setAcceptTerms] = useState(false);
   const [cpfError, setCpfError] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -184,6 +181,7 @@ const AcceptInvitationPage: React.FC = () => {
       full_name: fullName.trim(),
       cpf,
       password,
+      accept_terms: acceptTerms,
     });
   };
 
@@ -331,7 +329,8 @@ const AcceptInvitationPage: React.FC = () => {
     fullName.trim() === "" ||
     cpf.trim() === "" ||
     password === "" ||
-    confirmPassword === "";
+    confirmPassword === "" ||
+    !acceptTerms;
 
   return shell(
     <>
@@ -394,6 +393,11 @@ const AcceptInvitationPage: React.FC = () => {
             className="rounded-md border border-border px-3 py-2 text-sm"
           />
         </label>
+        <TermsAcceptanceCheckbox
+          id="invite-accept-terms"
+          checked={acceptTerms}
+          onChange={setAcceptTerms}
+        />
         {formError && (
           <p role="alert" className="text-xs font-medium text-destructive">
             {formError}

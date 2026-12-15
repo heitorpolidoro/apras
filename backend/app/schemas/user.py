@@ -1,6 +1,7 @@
 """User schemas for Pydantic validation."""
 
 import re
+from typing import Literal
 from uuid import UUID
 
 from pydantic import (
@@ -125,6 +126,16 @@ class UserCreate(UserBase):
     @classmethod
     def password_complexity(cls, v: str) -> str:
         return validate_password_strength(v)
+
+
+class SignupRequest(UserCreate):
+    """The signup body: an account, plus the acceptance of the Terms of Use and
+    the Privacy Policy (`app/core/legal.py`). `Literal[True]` makes a missing
+    or false acceptance a 422 before the handler runs. Kept off `UserCreate`
+    because the invitation path builds that model itself and checks
+    acceptance on its own request body."""
+
+    accept_terms: Literal[True]
 
 
 class UserRead(UserBase):

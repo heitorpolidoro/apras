@@ -16,12 +16,19 @@ import ForgotPasswordPage from "./features/user-administration/pages/ForgotPassw
 import ResetPasswordPage from "./features/user-administration/pages/ResetPasswordPage";
 import AcceptInvitationPage from "./features/user-administration/pages/AcceptInvitationPage";
 import BrandedEntryPage from "./features/user-administration/pages/BrandedEntryPage";
+import {
+  PrivacyPolicyPage,
+  TermsOfUsePage,
+} from "./features/legal/pages/LegalPage";
 import PublicObrasReportPage from "./features/project-management/components/PublicObrasReportPage";
 import AdminUserDashboard from "./features/user-administration/pages/AdminUserDashboard";
 import ContactInfoDashboard from "./features/user-administration/pages/ContactInfoDashboard";
 import GuestWelcomePage from "./features/user-administration/pages/GuestWelcomePage";
 import ProtectedRoute from "./features/user-administration/components/ProtectedRoute";
-import { AuthProvider, useAuth } from "./features/user-administration/context/AuthContext";
+import {
+  AuthProvider,
+  useAuth,
+} from "./features/user-administration/context/AuthContext";
 import { SimulationProvider } from "./features/user-administration/context/SimulationContext";
 import { TenantProvider } from "./features/user-administration/context/TenantContext";
 import { SidebarProvider } from "./features/user-administration/context/SidebarContext";
@@ -154,387 +161,440 @@ function App() {
             <BrowserRouter>
               <div className="App min-h-screen bg-background text-foreground">
                 <Routes>
-                {/* The public routes. Outside `ProtectedRoute` and outside the chrome
+                  {/* The public routes. Outside `ProtectedRoute` and outside the chrome
                     layout route below: `Navbar` and `AppLayoutContent` are
                     authenticated furniture, and a signed-in visitor opening one of
                     these must see the same page an anonymous one does. */}
-                <Route path="/login" element={<LoginPage />} />
-                <Route path="/signup" element={<SignupPage />} />
-                <Route
-                  path="/forgot-password"
-                  element={<ForgotPasswordPage />}
-                />
-                <Route path="/reset-password" element={<ResetPasswordPage />} />
-                {/* APRAS-72 D5: the URL APRAS-71 mails, outside
+                  <Route path="/login" element={<LoginPage />} />
+                  <Route path="/signup" element={<SignupPage />} />
+                  <Route
+                    path="/forgot-password"
+                    element={<ForgotPasswordPage />}
+                  />
+                  <Route
+                    path="/reset-password"
+                    element={<ResetPasswordPage />}
+                  />
+                  {/* APRAS-72 D5: the URL APRAS-71 mails, outside
                     ProtectedRoute like the four public routes above. It gets
                     no ROUTE_ACCESS, NAV_ITEMS or NAV_GROUPS entry for the
                     same reason they do not. */}
-                <Route path="/invite" element={<AcceptInvitationPage />} />
-                {/* APRAS-74 D2: the condominium's own front door. Public, so
+                  <Route path="/invite" element={<AcceptInvitationPage />} />
+                  {/* The privacy policy and the terms of use: public, chrome-less,
+                    and linked from signup, invitation acceptance and the
+                    landing page. No ROUTE_ACCESS, NAV_ITEMS or NAV_GROUPS
+                    entry, like every public route here. */}
+                  <Route path="/privacidade" element={<PrivacyPolicyPage />} />
+                  <Route path="/termos" element={<TermsOfUsePage />} />
+                  {/* APRAS-74 D2: the condominium's own front door. Public, so
                     no ProtectedRoute and no requiredAccess — an anonymous
                     visitor is exactly who it is for. It gets no ROUTE_ACCESS,
                     NAV_ITEMS or NAV_GROUPS entry for the same reason the five
                     public routes above do not. The `/c/` prefix is
                     deliberate: a bare `/<slug>` would collide with every
                     route in this table. */}
-                <Route path="/c/:slug" element={<BrandedEntryPage />} />
-                {/* APRAS-92 D1: the condominium's obras report, open on the
+                  <Route path="/c/:slug" element={<BrandedEntryPage />} />
+                  {/* APRAS-92 D1: the condominium's obras report, open on the
                     internet under the same `/c/<slug>` prefix. Public for the
                     same reasons and on the same terms as the route above --
                     no ProtectedRoute, no requiredAccess, and no ROUTE_ACCESS,
                     NAV_ITEMS or NAV_GROUPS entry. The backend owns the
                     document; this route owns the URL a visitor is given. */}
-                <Route
-                  path="/c/:slug/obras"
-                  element={<PublicObrasReportPage />}
-                />
+                  <Route
+                    path="/c/:slug/obras"
+                    element={<PublicObrasReportPage />}
+                  />
 
-                {/* APRAS-106: the authenticated chrome, as a pathless layout route.
+                  {/* APRAS-106: the authenticated chrome, as a pathless layout route.
                     Everything below renders inside `Navbar` + `AppLayoutContent`; the
                     seven public routes above are siblings and so render inside
                     neither. The grouping is the rule: the next public route is
                     correct by being placed above, not by someone remembering to
                     update a condition. */}
-                <Route element={<AppChrome />}>
-                  <Route
-                    path="/tasks"
-                    element={
-                      <ProtectedRoute requiredAccess={ROUTE_ACCESS["/tasks"]}>
-                        <TaskDashboard />
-                      </ProtectedRoute>
-                    }
-                  />
-                  <Route
-                    path="/dashboard"
-                    element={<Navigate to="/tasks" replace />}
-                  />
+                  <Route element={<AppChrome />}>
+                    <Route
+                      path="/tasks"
+                      element={
+                        <ProtectedRoute requiredAccess={ROUTE_ACCESS["/tasks"]}>
+                          <TaskDashboard />
+                        </ProtectedRoute>
+                      }
+                    />
+                    <Route
+                      path="/dashboard"
+                      element={<Navigate to="/tasks" replace />}
+                    />
 
-                  <Route
-                    path="/categories"
-                    element={
-                      <ProtectedRoute requiredAccess={ROUTE_ACCESS["/categories"]}>
-                        <CategoriesPage />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/categories"
+                      element={
+                        <ProtectedRoute
+                          requiredAccess={ROUTE_ACCESS["/categories"]}
+                        >
+                          <CategoriesPage />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  <Route
-                    path="/welcome"
-                    element={
-                      <ProtectedRoute>
-                        <GuestWelcomePage />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/welcome"
+                      element={
+                        <ProtectedRoute>
+                          <GuestWelcomePage />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  <Route
-                    path="/lots"
-                    element={
-                      <ProtectedRoute requiredAccess={ROUTE_ACCESS["/lots"]}>
-                        <LotsPage />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/lots"
+                      element={
+                        <ProtectedRoute requiredAccess={ROUTE_ACCESS["/lots"]}>
+                          <LotsPage />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  <Route
-                    path="/authorizations"
-                    element={
-                      <ProtectedRoute requiredAccess={ROUTE_ACCESS["/authorizations"]}>
-                        <VisitorAuthPage />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/authorizations"
+                      element={
+                        <ProtectedRoute
+                          requiredAccess={ROUTE_ACCESS["/authorizations"]}
+                        >
+                          <VisitorAuthPage />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  <Route
-                    path="/gate"
-                    element={
-                      <ProtectedRoute requiredAccess={ROUTE_ACCESS["/gate"]}>
-                        <GatekeeperDashboard />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/gate"
+                      element={
+                        <ProtectedRoute requiredAccess={ROUTE_ACCESS["/gate"]}>
+                          <GatekeeperDashboard />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  <Route
-                    path="/occurrences"
-                    element={
-                      <ProtectedRoute requiredAccess={ROUTE_ACCESS["/occurrences"]}>
-                        <OccurrenceBookPage />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/occurrences"
+                      element={
+                        <ProtectedRoute
+                          requiredAccess={ROUTE_ACCESS["/occurrences"]}
+                        >
+                          <OccurrenceBookPage />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  <Route
-                    path="/feedback"
-                    element={
-                      <ProtectedRoute requiredAccess={ROUTE_ACCESS["/feedback"]}>
-                        <FeedbackChannelPage />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/feedback"
+                      element={
+                        <ProtectedRoute
+                          requiredAccess={ROUTE_ACCESS["/feedback"]}
+                        >
+                          <FeedbackChannelPage />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  <Route
-                    path="/documents"
-                    element={
-                      <ProtectedRoute requiredAccess={ROUTE_ACCESS["/documents"]}>
-                        <DocumentCenterPage />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/documents"
+                      element={
+                        <ProtectedRoute
+                          requiredAccess={ROUTE_ACCESS["/documents"]}
+                        >
+                          <DocumentCenterPage />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  <Route
-                    path="/projects"
-                    element={
-                      <ProtectedRoute requiredAccess={ROUTE_ACCESS["/projects"]}>
-                        <ConstructionTrackerPage />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/projects"
+                      element={
+                        <ProtectedRoute
+                          requiredAccess={ROUTE_ACCESS["/projects"]}
+                        >
+                          <ConstructionTrackerPage />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  <Route
-                    path="/announcements"
-                    element={
-                      <ProtectedRoute requiredAccess={ROUTE_ACCESS["/announcements"]}>
-                        <AnnouncementFeedPage />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/announcements"
+                      element={
+                        <ProtectedRoute
+                          requiredAccess={ROUTE_ACCESS["/announcements"]}
+                        >
+                          <AnnouncementFeedPage />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  <Route
-                    path="/finance"
-                    element={
-                      <ProtectedRoute requiredAccess={ROUTE_ACCESS["/finance"]}>
-                        <FinanceDashboardPage />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/finance"
+                      element={
+                        <ProtectedRoute
+                          requiredAccess={ROUTE_ACCESS["/finance"]}
+                        >
+                          <FinanceDashboardPage />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  <Route
-                    path="/admin/users"
-                    element={
-                      <ProtectedRoute requiredAccess={ROUTE_ACCESS["/admin/users"]}>
-                        <AdminUserDashboard />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/admin/users"
+                      element={
+                        <ProtectedRoute
+                          requiredAccess={ROUTE_ACCESS["/admin/users"]}
+                        >
+                          <AdminUserDashboard />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  <Route
-                    path="/users/contact-info"
-                    element={
-                      <ProtectedRoute requiredAccess={ROUTE_ACCESS["/users/contact-info"]}>
-                        <ContactInfoDashboard />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/users/contact-info"
+                      element={
+                        <ProtectedRoute
+                          requiredAccess={ROUTE_ACCESS["/users/contact-info"]}
+                        >
+                          <ContactInfoDashboard />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  <Route
-                    path="/admin/photo-approvals"
-                    element={
-                      <ProtectedRoute requiredAccess={ROUTE_ACCESS["/admin/photo-approvals"]}>
-                        <PhotoApprovalQueuePage />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/admin/photo-approvals"
+                      element={
+                        <ProtectedRoute
+                          requiredAccess={
+                            ROUTE_ACCESS["/admin/photo-approvals"]
+                          }
+                        >
+                          <PhotoApprovalQueuePage />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  <Route
-                    path="/admin/access-control"
-                    element={
-                      <ProtectedRoute requiredAccess={ROUTE_ACCESS["/admin/access-control"]}>
-                        <AccessControlPage />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/admin/access-control"
+                      element={
+                        <ProtectedRoute
+                          requiredAccess={ROUTE_ACCESS["/admin/access-control"]}
+                        >
+                          <AccessControlPage />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  <Route
-                    path="/gate-monitor"
-                    element={
-                      <ProtectedRoute requiredAccess={ROUTE_ACCESS["/gate-monitor"]}>
-                        <GateMonitorPage />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/gate-monitor"
+                      element={
+                        <ProtectedRoute
+                          requiredAccess={ROUTE_ACCESS["/gate-monitor"]}
+                        >
+                          <GateMonitorPage />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  <Route
-                    path="/spaces"
-                    element={
-                      <ProtectedRoute requiredAccess={ROUTE_ACCESS["/spaces"]}>
-                        <ReservableSpacesPage />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/spaces"
+                      element={
+                        <ProtectedRoute
+                          requiredAccess={ROUTE_ACCESS["/spaces"]}
+                        >
+                          <ReservableSpacesPage />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  <Route
-                    path="/reservations"
-                    element={
-                      <ProtectedRoute requiredAccess={ROUTE_ACCESS["/reservations"]}>
-                        <SpaceBookingPage />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/reservations"
+                      element={
+                        <ProtectedRoute
+                          requiredAccess={ROUTE_ACCESS["/reservations"]}
+                        >
+                          <SpaceBookingPage />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  <Route
-                    path="/packages"
-                    element={
-                      <ProtectedRoute requiredAccess={ROUTE_ACCESS["/packages"]}>
-                        <PackageStatusPage />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/packages"
+                      element={
+                        <ProtectedRoute
+                          requiredAccess={ROUTE_ACCESS["/packages"]}
+                        >
+                          <PackageStatusPage />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  {/* APRAS-44. Three surfaces, three different rules: the
+                    {/* APRAS-44. Three surfaces, three different rules: the
                       management list, the catalogue + ladder editor, and the
                       resident's own view. None of them is a `{ module }` rule --
                       see the reasoning in `routeAccess.ts`. */}
-                  <Route
-                    path="/infractions"
-                    element={
-                      <ProtectedRoute requiredAccess={ROUTE_ACCESS["/infractions"]}>
-                        <InfractionsPage />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/infractions"
+                      element={
+                        <ProtectedRoute
+                          requiredAccess={ROUTE_ACCESS["/infractions"]}
+                        >
+                          <InfractionsPage />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  <Route
-                    path="/infraction-rules"
-                    element={
-                      <ProtectedRoute
-                        requiredAccess={ROUTE_ACCESS["/infraction-rules"]}
-                      >
-                        <InfractionRulesPage />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/infraction-rules"
+                      element={
+                        <ProtectedRoute
+                          requiredAccess={ROUTE_ACCESS["/infraction-rules"]}
+                        >
+                          <InfractionRulesPage />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  <Route
-                    path="/my-infractions"
-                    element={
-                      <ProtectedRoute
-                        requiredAccess={ROUTE_ACCESS["/my-infractions"]}
-                      >
-                        <MyInfractionsPage />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/my-infractions"
+                      element={
+                        <ProtectedRoute
+                          requiredAccess={ROUTE_ACCESS["/my-infractions"]}
+                        >
+                          <MyInfractionsPage />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  {/* Voting is closed to PORTEIRO and GUEST: they never vote,
+                    {/* Voting is closed to PORTEIRO and GUEST: they never vote,
                       in either modality (APRAS-33). */}
-                  <Route
-                    path="/voting"
-                    element={
-                      <ProtectedRoute requiredAccess={ROUTE_ACCESS["/voting"]}>
-                        <AssemblyVotingPage />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/voting"
+                      element={
+                        <ProtectedRoute
+                          requiredAccess={ROUTE_ACCESS["/voting"]}
+                        >
+                          <AssemblyVotingPage />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  <Route
-                    path="/assets"
-                    element={
-                      <ProtectedRoute requiredAccess={ROUTE_ACCESS["/assets"]}>
-                        <AssetsInventoryPage />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/assets"
+                      element={
+                        <ProtectedRoute
+                          requiredAccess={ROUTE_ACCESS["/assets"]}
+                        >
+                          <AssetsInventoryPage />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  {/* Purchase quotations are an internal board/manager workflow:
+                    {/* Purchase quotations are an internal board/manager workflow:
                       supplier prices under negotiation are not published to
                       residents (APRAS-37). */}
-                  <Route
-                    path="/purchases"
-                    element={
-                      <ProtectedRoute requiredAccess={ROUTE_ACCESS["/purchases"]}>
-                        <PurchaseRequestsPage />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/purchases"
+                      element={
+                        <ProtectedRoute
+                          requiredAccess={ROUTE_ACCESS["/purchases"]}
+                        >
+                          <PurchaseRequestsPage />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  <Route
-                    path="/admin/roles"
-                    element={
-                      <ProtectedRoute requiredAccess={ROUTE_ACCESS["/admin/roles"]}>
-                        <RolesAdminPage />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/admin/roles"
+                      element={
+                        <ProtectedRoute
+                          requiredAccess={ROUTE_ACCESS["/admin/roles"]}
+                        >
+                          <RolesAdminPage />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  <Route
-                    path="/admin/modules"
-                    element={
-                      <ProtectedRoute
-                        requiredAccess={ROUTE_ACCESS["/admin/modules"]}
-                      >
-                        <TenantModulesPage />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/admin/modules"
+                      element={
+                        <ProtectedRoute
+                          requiredAccess={ROUTE_ACCESS["/admin/modules"]}
+                        >
+                          <TenantModulesPage />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  <Route
-                    path="/admin/tenant-profile"
-                    element={
-                      <ProtectedRoute
-                        requiredAccess={ROUTE_ACCESS["/admin/tenant-profile"]}
-                      >
-                        <TenantProfilePage />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/admin/tenant-profile"
+                      element={
+                        <ProtectedRoute
+                          requiredAccess={ROUTE_ACCESS["/admin/tenant-profile"]}
+                        >
+                          <TenantProfilePage />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  <Route
-                    path="/subscription"
-                    element={
-                      <ProtectedRoute
-                        requiredAccess={ROUTE_ACCESS["/subscription"]}
-                      >
-                        <SubscriptionPage />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/subscription"
+                      element={
+                        <ProtectedRoute
+                          requiredAccess={ROUTE_ACCESS["/subscription"]}
+                        >
+                          <SubscriptionPage />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  <Route
-                    path="/admin/tenants"
-                    element={
-                      <ProtectedRoute
-                        requiredAccess={ROUTE_ACCESS["/admin/tenants"]}
-                      >
-                        <TenantsAdminPage />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/admin/tenants"
+                      element={
+                        <ProtectedRoute
+                          requiredAccess={ROUTE_ACCESS["/admin/tenants"]}
+                        >
+                          <TenantsAdminPage />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  <Route
-                    path="/admin/plans"
-                    element={
-                      <ProtectedRoute
-                        requiredAccess={ROUTE_ACCESS["/admin/plans"]}
-                      >
-                        <PlansAdminPage />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/admin/plans"
+                      element={
+                        <ProtectedRoute
+                          requiredAccess={ROUTE_ACCESS["/admin/plans"]}
+                        >
+                          <PlansAdminPage />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  <Route
-                    path="/admin/subscriptions"
-                    element={
-                      <ProtectedRoute
-                        requiredAccess={ROUTE_ACCESS["/admin/subscriptions"]}
-                      >
-                        <TenantSubscriptionsPage />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/admin/subscriptions"
+                      element={
+                        <ProtectedRoute
+                          requiredAccess={ROUTE_ACCESS["/admin/subscriptions"]}
+                        >
+                          <TenantSubscriptionsPage />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  <Route
-                    path="/admin/roles/:roleId"
-                    element={
-                      <ProtectedRoute
-                        requiredAccess={ROUTE_ACCESS["/admin/roles/:roleId"]}
-                      >
-                        <RoleDetailPage />
-                      </ProtectedRoute>
-                    }
-                  />
+                    <Route
+                      path="/admin/roles/:roleId"
+                      element={
+                        <ProtectedRoute
+                          requiredAccess={ROUTE_ACCESS["/admin/roles/:roleId"]}
+                        >
+                          <RoleDetailPage />
+                        </ProtectedRoute>
+                      }
+                    />
 
-                  <Route path="/" element={<RootRedirect />} />
-                </Route>
+                    <Route path="/" element={<RootRedirect />} />
+                  </Route>
                 </Routes>
               </div>
             </BrowserRouter>
@@ -546,4 +606,3 @@ function App() {
 }
 
 export default App;
-

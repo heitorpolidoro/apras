@@ -55,6 +55,8 @@ export interface InvitationAccept {
   full_name?: string;
   cpf?: string;
   password?: string;
+  /** Required `true` by the new-account branch; ignored by the other. */
+  accept_terms?: boolean;
 }
 
 /**

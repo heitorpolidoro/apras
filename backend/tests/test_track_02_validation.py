@@ -9,6 +9,7 @@ def test_inactive_user_login_fails(client: TestClient, session: Session):
         "full_name": "Inactive Test",
         "password": "Password123!",
         "cpf": "52998224725",
+        "accept_terms": True,
     }
     client.post("/api/v1/auth/signup", json=signup_data)
 
@@ -28,6 +29,7 @@ def test_signup_creates_inactive_guest(client: TestClient, session: Session):
         "full_name": "New Guy",
         "password": "Password123!",
         "cpf": "11144477735",
+        "accept_terms": True,
     }
     response = client.post("/api/v1/auth/signup", json=signup_data)
     assert response.status_code == 200

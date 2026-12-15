@@ -31,12 +31,14 @@ from app.core.exceptions import (
     InvitationNotFoundError,
     TenantNotFoundError,
 )
+from app.core.legal import TERMS_VERSION
 from app.models.tenant import Tenant, UserTenantLink
 from app.models.tenant_invitation import TenantInvitation
 from app.models.user import User
 from app.schemas.user import UserCreate
 
 if TYPE_CHECKING:  # pragma: no cover
+    from datetime import datetime
     from uuid import UUID
 
 #: ``secrets.token_urlsafe(32)`` is 32 random bytes -- 256 bits of entropy,
@@ -207,6 +209,7 @@ class InvitationService:
         full_name: str | None = None,
         cpf: str | None = None,
         password: str | None = None,
+        accept_terms: bool = False,
     ) -> tuple[TenantInvitation, User, bool]:
         """Consume the invitation. Returns ``(invitation, user, created)``.
 
@@ -240,6 +243,8 @@ class InvitationService:
                 full_name=full_name,
                 cpf=cpf,
                 password=password,
+                accept_terms=accept_terms,
+                now=now,
             )
         else:
             user.is_active = True
@@ -266,6 +271,8 @@ class InvitationService:
         full_name: str | None,
         cpf: str | None,
         password: str | None,
+        accept_terms: bool,
+        now: datetime,
     ) -> User:
         missing = [
             name
@@ -278,6 +285,15 @@ class InvitationService:
         ]
         if missing:
             raise InvitationIncompleteError(missing)
+
+        # A new account accepts the Terms of Use and the Privacy Policy here,
+        # exactly as signup does. The existing-account branch never reaches
+        # this line: that account accepted (or predates acceptance) already.
+        if not accept_terms:
+            raise InvitationInvalidAccountError(
+                "accept_terms: é preciso aceitar os Termos de Uso e a "
+                "Política de Privacidade"
+            )
 
         # The single account-minting gate: whatever signup refuses, this
         # refuses. `UserCreate` also *normalises* the CPF to 11 digits, which
@@ -302,6 +318,10 @@ class InvitationService:
             cpf=account.cpf,
             hashed_password=security.get_password_hash(account.password),
             is_active=True,
+            terms_version=TERMS_VERSION,
+            # The same instant as `invitation.accepted_at`: one acceptance,
+            # one timestamp.
+            terms_accepted_at=now,
         )
         session.add(user)
         session.flush()

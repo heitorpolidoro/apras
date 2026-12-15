@@ -33,6 +33,7 @@ def test_signup_duplicate_email(client, session):
             "full_name": "New User",
             "password": "Password123!",
             "cpf": "11144477735",
+            "accept_terms": True,
         },
     )
     assert response.status_code == status.HTTP_400_BAD_REQUEST

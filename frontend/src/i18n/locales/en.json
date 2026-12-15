@@ -2330,5 +2330,14 @@
     "footer": {
       "text": "APRAS — Planning and Resolution Application for Associations and Managers. All rights reserved."
     }
+  },
+  "legal": {
+    "privacyTitle": "Privacy Policy",
+    "termsTitle": "Terms of Use",
+    "privacyLink": "Privacy Policy",
+    "termsLink": "Terms of Use",
+    "acceptPrefix": "I have read and accept the",
+    "acceptAnd": "and the",
+    "acceptRequired": "You must accept the Terms of Use and the Privacy Policy to continue."
   }
 }

@@ -178,6 +178,7 @@ def accept_invitation(
         full_name=body.full_name,
         cpf=body.cpf,
         password=body.password,
+        accept_terms=body.accept_terms,
     )
 
     if not created:

@@ -23,6 +23,7 @@ def test_signup(client: TestClient, session: Session):
         "full_name": "New User",
         "password": "Password123!",
         "cpf": "22233344405",
+        "accept_terms": True,
     }
     response = client.post("/api/v1/auth/signup", json=signup_data)
     assert response.status_code == 200
@@ -44,6 +45,7 @@ def test_signup_duplicate_email(client: TestClient, normal_user):
         "full_name": "Duplicate User",
         "password": "Password123!",
         "cpf": "99988877714",
+        "accept_terms": True,
     }
     response = client.post("/api/v1/auth/signup", json=signup_data)
     assert response.status_code == 400
@@ -269,6 +271,7 @@ def test_signup_with_invalid_cpf_still_rejected(client: TestClient):
         "full_name": "Bad Cpf Signup",
         "password": "Password123!",
         "cpf": "11111111111",
+        "accept_terms": True,
     }
     response = client.post("/api/v1/auth/signup", json=signup_data)
     assert response.status_code == 422
@@ -282,6 +285,7 @@ def test_signup_with_wrong_check_digit_cpf_still_rejected(client: TestClient):
         "full_name": "Bad Check Digit",
         "password": "Password123!",
         "cpf": "90700092900",
+        "accept_terms": True,
     }
     response = client.post("/api/v1/auth/signup", json=signup_data)
     assert response.status_code == 422
@@ -295,6 +299,7 @@ def test_signup_with_short_cpf_still_rejected(client: TestClient):
         "full_name": "Short Cpf",
         "password": "Password123!",
         "cpf": "12345",
+        "accept_terms": True,
     }
     response = client.post("/api/v1/auth/signup", json=signup_data)
     assert response.status_code == 422

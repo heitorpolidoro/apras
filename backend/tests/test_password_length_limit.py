@@ -218,6 +218,7 @@ def test_signup_answers_422_for_an_over_long_password(client: TestClient) -> Non
         "full_name": "Too Long",
         "password": OVER_LIMIT_ACCENTED,
         "cpf": VALID_CPF,
+        "accept_terms": True,
     }
     # Anchor: the same payload with a legal password is accepted, so the 422
     # below is about the password and not about the email or the CPF.

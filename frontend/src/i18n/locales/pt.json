@@ -2330,5 +2330,14 @@
     "footer": {
       "text": "APRAS — Aplicativo de Planejamento e Resoluções para Associações e Síndicos. Todos os direitos reservados."
     }
+  },
+  "legal": {
+    "privacyTitle": "Política de Privacidade",
+    "termsTitle": "Termos de Uso",
+    "privacyLink": "Política de Privacidade",
+    "termsLink": "Termos de Uso",
+    "acceptPrefix": "Li e aceito os",
+    "acceptAnd": "e a",
+    "acceptRequired": "Você precisa aceitar os Termos de Uso e a Política de Privacidade para continuar."
   }
 }

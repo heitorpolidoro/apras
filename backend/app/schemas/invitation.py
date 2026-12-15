@@ -95,6 +95,11 @@ class InvitationAcceptRequest(ApiModel):
     full_name: str | None = None
     cpf: str | None = None
     password: str | None = None
+    #: The acceptance of the Terms of Use and the Privacy Policy. Required
+    #: `true` by the new-account branch (`InvitationService`), ignored by the
+    #: existing-account one, so it is optional here for the same reason the
+    #: three fields above are.
+    accept_terms: bool = False
 
     @field_validator("cpf")
     @classmethod
