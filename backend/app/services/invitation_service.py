@@ -31,6 +31,7 @@ from app.core.exceptions import (
     InvitationNotFoundError,
     TenantNotFoundError,
 )
+from app.core.legal import TERMS_VERSION
 from app.models.tenant import Tenant, UserTenantLink
 from app.models.tenant_invitation import TenantInvitation
 from app.models.user import User
@@ -207,6 +208,7 @@ class InvitationService:
         full_name: str | None = None,
         cpf: str | None = None,
         password: str | None = None,
+        accept_terms: bool = False,
     ) -> tuple[TenantInvitation, User, bool]:
         """Consume the invitation. Returns ``(invitation, user, created)``.
 
@@ -240,6 +242,7 @@ class InvitationService:
                 full_name=full_name,
                 cpf=cpf,
                 password=password,
+                accept_terms=accept_terms,
             )
         else:
             user.is_active = True
@@ -266,6 +269,7 @@ class InvitationService:
         full_name: str | None,
         cpf: str | None,
         password: str | None,
+        accept_terms: bool,
     ) -> User:
         missing = [
             name
@@ -278,6 +282,15 @@ class InvitationService:
         ]
         if missing:
             raise InvitationIncompleteError(missing)
+
+        # A new account accepts the Terms of Use and the Privacy Policy here,
+        # exactly as signup does. The existing-account branch never reaches
+        # this line: that account accepted (or predates acceptance) already.
+        if not accept_terms:
+            raise InvitationInvalidAccountError(
+                "accept_terms: é preciso aceitar os Termos de Uso e a "
+                "Política de Privacidade"
+            )
 
         # The single account-minting gate: whatever signup refuses, this
         # refuses. `UserCreate` also *normalises* the CPF to 11 digits, which
@@ -302,6 +315,8 @@ class InvitationService:
             cpf=account.cpf,
             hashed_password=security.get_password_hash(account.password),
             is_active=True,
+            terms_version=TERMS_VERSION,
+            terms_accepted_at=clock.db_now(),
         )
         session.add(user)
         session.flush()

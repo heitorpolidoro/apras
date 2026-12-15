@@ -20,6 +20,7 @@ from fastapi.testclient import TestClient
 from sqlmodel import Session, select
 
 from app.core import clock
+from app.core.legal import TERMS_VERSION
 from app.core.permissions import ROUTE_PERMISSIONS, UNGUARDED_ROUTES
 from app.core.tenant_context import TENANT_SCOPED_MODELS
 from app.models.role_link import UserRoleLink
@@ -311,6 +312,7 @@ def accept_body(token: str, **overrides) -> dict:
         "full_name": "Nova Administradora",
         "cpf": valid_cpf(701),
         "password": STRONG_PASSWORD,
+        "accept_terms": True,
         **overrides,
     }
 
@@ -658,3 +660,38 @@ def test_a_row_carrying_a_malformed_email_still_mints_no_account(
     assert only_invitation(session).accepted_at is None
     session.expire_all()
     assert session.exec(select(User).where(User.email == "not-an-email")).all() == []
+
+
+def test_a_new_account_without_accepting_the_terms_is_422_and_consumes_nothing(
+    tenant_client: TestClient, session: Session, superuser, capsys
+):
+    issue(tenant_client, superuser, email="semaceite@example.com")
+    raw = printed_token(capsys)
+
+    response = tenant_client.post(ACCEPT, json=accept_body(raw, accept_terms=False))
+
+    assert response.status_code == 422
+    assert "accept_terms" in response.text
+    session.expire_all()
+    assert (
+        session.exec(select(User).where(User.email == "semaceite@example.com")).first()
+        is None
+    )
+    assert only_invitation(session).accepted_at is None
+
+
+def test_a_new_account_records_the_accepted_terms_version(
+    tenant_client: TestClient, session: Session, superuser, capsys
+):
+    issue(tenant_client, superuser, email="comaceite@example.com")
+    raw = printed_token(capsys)
+
+    response = tenant_client.post(ACCEPT, json=accept_body(raw))
+
+    assert response.status_code == 201
+    session.expire_all()
+    created = session.exec(
+        select(User).where(User.email == "comaceite@example.com")
+    ).one()
+    assert created.terms_version == TERMS_VERSION
+    assert created.terms_accepted_at is not None

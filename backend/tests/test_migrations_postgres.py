@@ -78,7 +78,7 @@ _ALEMBIC_TIMEOUT = 300
 #: revision appends to :data:`EXPECTED_HISTORY` and moves
 #: :data:`HEAD_REVISION` rather than hunting for literals.
 ROOT_REVISION = "0001_initial_schema"
-HEAD_REVISION = "0008_module_bundles_backfill"
+HEAD_REVISION = "0009_user_terms_acceptance"
 
 #: The whole history, oldest first. ``upgrade head`` replays it in this order
 #: and each entry's ``down_revision`` is asserted to be its predecessor, so a
@@ -90,6 +90,7 @@ EXPECTED_HISTORY = (
     "0005_purchase_line_items",
     "0006_tenant_brand_theme",
     "0007_milestone_detail_json",
+    "0008_module_bundles_backfill",
     HEAD_REVISION,
 )
 
@@ -1628,3 +1629,37 @@ def test_the_bundle_backfill_makes_a_pre_existing_split_whole(migrated_pg_engine
     assert sorted(courtesy) == ["authorizations", "gate", "visitors"]
 
     _reset_to(migrated_pg_engine, "head")
+
+
+# ---------------------------------------------------------------------------
+# The terms-acceptance columns (`0009_user_terms_acceptance`).
+# ---------------------------------------------------------------------------
+
+
+def test_user_terms_acceptance_columns_exist_at_head_and_are_nullable(
+    isolated_pg_engine,
+):
+    """Two nullable columns with no server default and no backfill.
+
+    An account created before the revision never accepted anything, and
+    `NULL` is the only honest value for it.
+    """
+    live = _live_columns(isolated_pg_engine)
+
+    assert live["user"]["terms_version"] is True
+    assert live["user"]["terms_accepted_at"] is True
+
+    with isolated_pg_engine.connect() as conn:
+        defaults = conn.execute(
+            text(
+                "SELECT column_name, column_default "
+                "FROM information_schema.columns "
+                "WHERE table_schema = 'public' AND table_name = 'user' "
+                "AND column_name IN ('terms_version', 'terms_accepted_at')"
+            )
+        ).all()
+
+    assert dict(defaults) == {
+        "terms_version": None,
+        "terms_accepted_at": None,
+    }

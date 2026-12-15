@@ -78,7 +78,10 @@ MODULE_CLASSNAME = "tests.test_migrations_postgres"
 #:
 #: APRAS-128 raises it from 38 to 39 for the one case that replays the
 #: module-bundle backfill (`0008`) over rows written before the upgrade.
-MIN_CASES = 39
+#:
+#: The terms-acceptance revision (`0009`) raises it from 39 to 40 for the one
+#: case that checks its two nullable `user` columns at head.
+MIN_CASES = 40
 
 
 def _verdict(collected: int, skipped: list[str]) -> list[str]:

@@ -86,6 +86,7 @@ const fillNewAccount = async (user: ReturnType<typeof userEvent.setup>) => {
     ),
     "Senha!123",
   );
+  await user.click(screen.getByRole("checkbox"));
 };
 
 const submitNewAccount = (user: ReturnType<typeof userEvent.setup>) =>
@@ -292,6 +293,7 @@ describe("AcceptInvitationPage — account_exists chooses the form", () => {
       full_name: "Ana Souza",
       cpf: "529.982.247-25",
       password: "Senha!123",
+      accept_terms: true,
     });
     await waitFor(() =>
       expect(login).toHaveBeenCalledWith("jwt-value", false),
@@ -332,6 +334,24 @@ describe("AcceptInvitationPage — account_exists chooses the form", () => {
     expect(
       screen.getByRole("link", { name: t("acceptInvitation.goToLogin") }),
     ).toHaveAttribute("href", "/login");
+  });
+
+  it("keeps the new-account button disabled until the terms are accepted", async () => {
+    mockedPreview.mockResolvedValue(NEW_ACCOUNT);
+    const user = userEvent.setup();
+    renderPage();
+
+    await screen.findByTestId("invitation-preview");
+    await fillNewAccount(user);
+    const submit = screen.getByRole("button", {
+      name: t("acceptInvitation.newAccount.submit"),
+    });
+    expect((submit as HTMLButtonElement).disabled).toBe(false);
+
+    await user.click(screen.getByRole("checkbox"));
+
+    expect((submit as HTMLButtonElement).disabled).toBe(true);
+    expect(mockedAccept).not.toHaveBeenCalled();
   });
 
   it("refuses mismatched passwords before calling accept", async () => {

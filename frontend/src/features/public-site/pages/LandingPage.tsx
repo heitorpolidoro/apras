@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { LegalLinks } from "../../legal/pages/LegalPage";
 import {
   ClipboardList,
   ShieldCheck,
@@ -270,6 +271,7 @@ const LandingPage: React.FC = () => {
       {/* Footer */}
       <footer className="px-6 py-8 border-t border-border text-center text-muted-foreground text-sm">
         {t("landing.footer.text")}
+        <LegalLinks className="mt-2 text-xs" />
       </footer>
     </div>
   );

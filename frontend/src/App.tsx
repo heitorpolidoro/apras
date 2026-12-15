@@ -16,6 +16,10 @@ import ForgotPasswordPage from "./features/user-administration/pages/ForgotPassw
 import ResetPasswordPage from "./features/user-administration/pages/ResetPasswordPage";
 import AcceptInvitationPage from "./features/user-administration/pages/AcceptInvitationPage";
 import BrandedEntryPage from "./features/user-administration/pages/BrandedEntryPage";
+import {
+  PrivacyPolicyPage,
+  TermsOfUsePage,
+} from "./features/legal/pages/LegalPage";
 import PublicObrasReportPage from "./features/project-management/components/PublicObrasReportPage";
 import AdminUserDashboard from "./features/user-administration/pages/AdminUserDashboard";
 import ContactInfoDashboard from "./features/user-administration/pages/ContactInfoDashboard";
@@ -170,6 +174,12 @@ function App() {
                     no ROUTE_ACCESS, NAV_ITEMS or NAV_GROUPS entry for the
                     same reason they do not. */}
                 <Route path="/invite" element={<AcceptInvitationPage />} />
+                {/* The privacy policy and the terms of use: public, chrome-less,
+                    and linked from signup, invitation acceptance and the
+                    landing page. No ROUTE_ACCESS, NAV_ITEMS or NAV_GROUPS
+                    entry, like every public route here. */}
+                <Route path="/privacidade" element={<PrivacyPolicyPage />} />
+                <Route path="/termos" element={<TermsOfUsePage />} />
                 {/* APRAS-74 D2: the condominium's own front door. Public, so
                     no ProtectedRoute and no requiredAccess — an anonymous
                     visitor is exactly who it is for. It gets no ROUTE_ACCESS,

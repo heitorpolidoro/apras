@@ -7,6 +7,8 @@ import { Button } from "../../../components/ui/button";
 import { Input } from "../../../components/ui/input";
 import { Label } from "../../../components/ui/label";
 import { AlertModal } from "../../../components/ui/alert-modal";
+import TermsAcceptanceCheckbox from "../../legal/components/TermsAcceptanceCheckbox";
+import { LegalLinks } from "../../legal/pages/LegalPage";
 
 const SignupPage: React.FC = () => {
   const [formData, setFormData] = useState({
@@ -16,6 +18,7 @@ const SignupPage: React.FC = () => {
     password: "",
     confirm_password: "",
   });
+  const [acceptTerms, setAcceptTerms] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
@@ -76,6 +79,11 @@ const SignupPage: React.FC = () => {
       return;
     }
 
+    if (!acceptTerms) {
+      setError(t("legal.acceptRequired"));
+      return;
+    }
+
     setIsLoading(true);
 
     try {
@@ -84,6 +92,7 @@ const SignupPage: React.FC = () => {
         full_name: formData.full_name,
         cpf: rawCpf,
         password: formData.password,
+        accept_terms: acceptTerms,
       });
 
       navigate("/login", {
@@ -197,6 +206,12 @@ const SignupPage: React.FC = () => {
               />
             </div>
 
+            <TermsAcceptanceCheckbox
+              id="accept_terms"
+              checked={acceptTerms}
+              onChange={setAcceptTerms}
+            />
+
             <Button type="submit" disabled={isLoading} className="w-full mt-1">
               {isLoading ? t("signup.submitting") : t("signup.submit")}
             </Button>
@@ -212,6 +227,7 @@ const SignupPage: React.FC = () => {
             </Link>
           </p>
         </div>
+        <LegalLinks />
       </div>
     </div>
   );
