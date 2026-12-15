@@ -8,6 +8,21 @@ interface TermsAcceptanceCheckboxProps {
   onChange: (checked: boolean) => void;
 }
 
+/** A legal document, opened in a new tab so the half-filled form survives. */
+const DocumentLink: React.FC<{ to: string; label: string }> = ({
+  to,
+  label,
+}) => (
+  <Link
+    to={to}
+    target="_blank"
+    rel="noreferrer"
+    className="text-primary-text font-medium hover:underline"
+  >
+    {label}
+  </Link>
+);
+
 /**
  * The one "I accept the Terms of Use and the Privacy Policy" checkbox, shared
  * by every screen that creates an account (signup and invitation
@@ -34,24 +49,9 @@ const TermsAcceptanceCheckbox: React.FC<TermsAcceptanceCheckboxProps> = ({
       />
       <label htmlFor={id}>
         {t("legal.acceptPrefix")}{" "}
-        <Link
-          to="/termos"
-          target="_blank"
-          rel="noreferrer"
-          className="text-primary-text font-medium hover:underline"
-        >
-          {t("legal.termsLink")}
-        </Link>{" "}
+        <DocumentLink to="/termos" label={t("legal.termsLink")} />{" "}
         {t("legal.acceptAnd")}{" "}
-        <Link
-          to="/privacidade"
-          target="_blank"
-          rel="noreferrer"
-          className="text-primary-text font-medium hover:underline"
-        >
-          {t("legal.privacyLink")}
-        </Link>
-        .
+        <DocumentLink to="/privacidade" label={t("legal.privacyLink")} />.
       </label>
     </div>
   );

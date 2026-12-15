@@ -73,13 +73,15 @@ export const renderInline = (
       return <strong key={key}>{renderInline(bold, key)}</strong>;
     if (italic !== undefined)
       return <em key={key}>{renderInline(italic, key)}</em>;
-    return renderLink(key, linkText ?? "", href ?? "");
+    // The only alternative left in INLINE is the link, which captures both.
+    return renderLink(key, linkText as string, href as string);
   };
 
   const nodes: React.ReactNode[] = [];
   let last = 0;
   for (const match of text.matchAll(INLINE)) {
-    const start = match.index ?? 0;
+    // `matchAll` always sets `index`.
+    const start = match.index as number;
     if (start > last) nodes.push(text.slice(last, start));
     nodes.push(renderToken(match, `${keyPrefix}-${String(start)}`));
     last = start + match[0].length;

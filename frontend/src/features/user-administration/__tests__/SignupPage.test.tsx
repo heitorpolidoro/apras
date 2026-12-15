@@ -144,6 +144,24 @@ describe("SignupPage", () => {
     });
   });
 
+  it.each([
+    ["123", "123"],
+    ["123456", "123.456"],
+    ["1234567", "123.456.7"],
+    ["52998224725", "529.982.247-25"],
+  ])("formats a typed CPF %s as %s", (typed, shown) => {
+    render(
+      <MemoryRouter>
+        <SignupPage />
+      </MemoryRouter>,
+    );
+    const input = screen.getByLabelText(/CPF/i) as HTMLInputElement;
+
+    fireEvent.change(input, { target: { value: typed, name: "cpf" } });
+
+    expect(input.value).toBe(shown);
+  });
+
   it("refuses to submit until the terms are accepted", () => {
     render(
       <MemoryRouter>
