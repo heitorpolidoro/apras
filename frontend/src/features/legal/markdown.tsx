@@ -26,7 +26,9 @@ import { Link } from "react-router-dom";
 // ---------------------------------------------------------------------------
 
 const INLINE =
-  /(\[PREENCHER[^\]]*\])|\*\*(.+?)\*\*|\*(.+?)\*|(?<!\w)_(.+?)_(?!\w)|\[([^\]]+)\]\(([^)]+)\)/g;
+  /(?<placeholder>\[PREENCHER[^\]]*\])|\*\*(?<bold>.+?)\*\*|\*(?<star>.+?)\*|(?<!\w)_(?<underscore>.+?)_(?!\w)|\[(?<text>[^\]]+)\]\((?<href>[^)]+)\)/g;
+
+type Groups = Record<string, string>;
 
 const LINK_CLASS = "text-primary-text underline";
 
@@ -61,20 +63,25 @@ export const renderInline = (
   text: string,
   keyPrefix = "i",
 ): React.ReactNode[] => {
-  const renderToken = (
-    match: RegExpMatchArray,
-    key: string,
-  ): React.ReactNode => {
-    const [, placeholder, bold, starItalic, underscoreItalic, linkText, href] =
-      match;
-    const italic = starItalic ?? underscoreItalic;
-    if (placeholder) return renderPlaceholder(key, placeholder);
-    if (bold !== undefined)
-      return <strong key={key}>{renderInline(bold, key)}</strong>;
-    if (italic !== undefined)
-      return <em key={key}>{renderInline(italic, key)}</em>;
-    // The only alternative left in INLINE is the link, which captures both.
-    return renderLink(key, linkText as string, href as string);
+  // One renderer per INLINE alternative, keyed by the group that alternative
+  // captures; the first group a match sets says which alternative it was.
+  const renderers: Record<string, (key: string, g: Groups) => React.ReactNode> =
+    {
+      placeholder: (key, g) => renderPlaceholder(key, g.placeholder),
+      bold: (key, g) => <strong key={key}>{renderInline(g.bold, key)}</strong>,
+      star: (key, g) => <em key={key}>{renderInline(g.star, key)}</em>,
+      underscore: (key, g) => (
+        <em key={key}>{renderInline(g.underscore, key)}</em>
+      ),
+      text: (key, g) => renderLink(key, g.text, g.href),
+    };
+  const renderToken = (match: RegExpMatchArray, key: string) => {
+    // INLINE has named groups only, so `groups` is always set.
+    const groups = match.groups as Groups;
+    const kind = Object.keys(renderers).find(
+      (name) => groups[name] !== undefined,
+    ) as string;
+    return renderers[kind](key, groups);
   };
 
   const nodes: React.ReactNode[] = [];
