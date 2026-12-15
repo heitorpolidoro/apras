@@ -204,9 +204,7 @@ describe("AcceptInvitationPage — the preview comes first", () => {
     expect(t("acceptInvitation.error.title")).not.toBe(
       t("acceptInvitation.error.body"),
     );
-    expect(
-      screen.queryByText(t("acceptInvitation.invalid.body")),
-    ).toBeNull();
+    expect(screen.queryByText(t("acceptInvitation.invalid.body"))).toBeNull();
     expect(
       screen.queryByLabelText(t("acceptInvitation.newAccount.passwordLabel")),
     ).toBeNull();
@@ -219,47 +217,47 @@ describe("AcceptInvitationPage — the preview comes first", () => {
   it.each([
     ["no token parameter at all", ""],
     ["a token parameter with an empty value", "?token="],
-  ])("renders the missing-link state and calls no API with %s", async (
-    _case,
-    search,
-  ) => {
-    renderPage(search);
+  ])(
+    "renders the missing-link state and calls no API with %s",
+    async (_case, search) => {
+      renderPage(search);
 
-    expect(
-      await screen.findByText(t("acceptInvitation.missingLink.body")),
-    ).toBeInTheDocument();
-    // Never stuck on the loading message, and never a terminal state whose
-    // copy would destroy the invitee's still-valid token.
-    expect(screen.queryByText(t("acceptInvitation.loading"))).toBeNull();
-    expect(screen.queryByTestId("invitation-invalid")).toBeNull();
-    expect(mockedPreview).not.toHaveBeenCalled();
-    expect(mockedAccept).not.toHaveBeenCalled();
-    expect(
-      screen.queryByLabelText(t("acceptInvitation.newAccount.passwordLabel")),
-    ).toBeNull();
-  });
+      expect(
+        await screen.findByText(t("acceptInvitation.missingLink.body")),
+      ).toBeInTheDocument();
+      // Never stuck on the loading message, and never a terminal state whose
+      // copy would destroy the invitee's still-valid token.
+      expect(screen.queryByText(t("acceptInvitation.loading"))).toBeNull();
+      expect(screen.queryByTestId("invitation-invalid")).toBeNull();
+      expect(mockedPreview).not.toHaveBeenCalled();
+      expect(mockedAccept).not.toHaveBeenCalled();
+      expect(
+        screen.queryByLabelText(t("acceptInvitation.newAccount.passwordLabel")),
+      ).toBeNull();
+    },
+  );
 
   it.each([
     [404, "acceptInvitation.invalid.body"],
     [410, "acceptInvitation.expired.body"],
     [409, "acceptInvitation.used.body"],
-  ])("renders its own terminal state and no form for a %i preview", async (
-    status,
-    bodyKey,
-  ) => {
-    mockedPreview.mockRejectedValue(httpError(status));
-    renderPage();
+  ])(
+    "renders its own terminal state and no form for a %i preview",
+    async (status, bodyKey) => {
+      mockedPreview.mockRejectedValue(httpError(status));
+      renderPage();
 
-    expect(await screen.findByText(t(bodyKey))).toBeInTheDocument();
-    expect(
-      screen.queryByLabelText(t("acceptInvitation.newAccount.passwordLabel")),
-    ).toBeNull();
-    expect(
-      screen.queryByRole("button", {
-        name: t("acceptInvitation.existingAccount.submit"),
-      }),
-    ).toBeNull();
-  });
+      expect(await screen.findByText(t(bodyKey))).toBeInTheDocument();
+      expect(
+        screen.queryByLabelText(t("acceptInvitation.newAccount.passwordLabel")),
+      ).toBeNull();
+      expect(
+        screen.queryByRole("button", {
+          name: t("acceptInvitation.existingAccount.submit"),
+        }),
+      ).toBeNull();
+    },
+  );
 
   it("links a consumed invitation to the login page", async () => {
     mockedPreview.mockRejectedValue(httpError(409));
@@ -267,7 +265,9 @@ describe("AcceptInvitationPage — the preview comes first", () => {
     renderPage();
 
     await user.click(
-      await screen.findByRole("link", { name: t("acceptInvitation.goToLogin") }),
+      await screen.findByRole("link", {
+        name: t("acceptInvitation.goToLogin"),
+      }),
     );
     expect(screen.getByText("Tela de login")).toBeInTheDocument();
   });
@@ -295,9 +295,7 @@ describe("AcceptInvitationPage — account_exists chooses the form", () => {
       password: "Senha!123",
       accept_terms: true,
     });
-    await waitFor(() =>
-      expect(login).toHaveBeenCalledWith("jwt-value", false),
-    );
+    await waitFor(() => expect(login).toHaveBeenCalledWith("jwt-value", false));
     expect(await screen.findByText("Painel geral")).toBeInTheDocument();
   });
 
@@ -324,7 +322,9 @@ describe("AcceptInvitationPage — account_exists chooses the form", () => {
       }),
     );
 
-    await waitFor(() => expect(mockedAccept).toHaveBeenCalledWith({ token: TOKEN }));
+    await waitFor(() =>
+      expect(mockedAccept).toHaveBeenCalledWith({ token: TOKEN }),
+    );
     const panel = await screen.findByTestId("invitation-linked");
     expect(panel).toHaveTextContent(EXISTING_ACCOUNT.tenant_name);
     expect(panel.textContent).toMatch(/senha que você já usa/i);

@@ -104,13 +104,19 @@ export function renderMarkdown(source: string): React.ReactNode[] {
         );
       } else if (level === 2) {
         blocks.push(
-          <h2 key={key++} className="text-lg font-semibold text-foreground mt-8 mb-3">
+          <h2
+            key={key++}
+            className="text-lg font-semibold text-foreground mt-8 mb-3"
+          >
             {content}
           </h2>,
         );
       } else {
         blocks.push(
-          <h3 key={key++} className="text-base font-semibold text-foreground mt-5 mb-2">
+          <h3
+            key={key++}
+            className="text-base font-semibold text-foreground mt-5 mb-2"
+          >
             {content}
           </h3>,
         );
@@ -147,7 +153,10 @@ export function renderMarkdown(source: string): React.ReactNode[] {
               {body.map((row, r) => (
                 <tr key={r}>
                   {splitRow(row).map((cell, c) => (
-                    <td key={c} className="border border-border px-3 py-2 align-top">
+                    <td
+                      key={c}
+                      className="border border-border px-3 py-2 align-top"
+                    >
                       {renderInline(cell, `t${tableKey}-${r}-${c}`)}
                     </td>
                   ))}

@@ -46,8 +46,8 @@ Ao usar o APRAS, você **não pode**:
 - publicar conteúdo ilícito, ofensivo, discriminatório, difamatório ou que viole a privacidade, a imagem ou os direitos de outras pessoas;
 - usar ocorrências, comentários, sugestões ou outros canais para assédio ou perseguição;
 - tentar acessar dados de outros condomínios, de outras unidades ou funcionalidades para as quais não tem permissão;
-- testar vulnerabilidades, sobrecarregar, copiar em massa (*scraping*) ou fazer engenharia reversa da plataforma sem autorização escrita;
-- usar o APRAS para enviar comunicações não solicitadas (*spam*).
+- testar vulnerabilidades, sobrecarregar, copiar em massa (_scraping_) ou fazer engenharia reversa da plataforma sem autorização escrita;
+- usar o APRAS para enviar comunicações não solicitadas (_spam_).
 
 O descumprimento destas regras pode levar à suspensão ou exclusão da conta, sem prejuízo de outras medidas cabíveis.
 
@@ -79,7 +79,7 @@ Nada nestes Termos afasta direitos garantidos pelo Código de Defesa do Consumid
 
 ## 10. Propriedade intelectual
 
-O software, a marca, o nome APRAS, o layout e os demais elementos da plataforma pertencem ao Fornecedor ou a seus licenciantes. O código-fonte é disponibilizado sob a *Business Source License 1.1*, nas condições dessa licença. Estes Termos não transferem nenhum direito sobre a plataforma além do uso do serviço.
+O software, a marca, o nome APRAS, o layout e os demais elementos da plataforma pertencem ao Fornecedor ou a seus licenciantes. O código-fonte é disponibilizado sob a _Business Source License 1.1_, nas condições dessa licença. Estes Termos não transferem nenhum direito sobre a plataforma além do uso do serviço.
 
 ## 11. Encerramento
 

@@ -38,12 +38,14 @@ describe("renderMarkdown", () => {
       </div>,
     );
 
-    expect(screen.getByRole("heading", { level: 1, name: "Título" })).toBeDefined();
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Título" }),
+    ).toBeDefined();
     expect(screen.getByText("negrito").tagName).toBe("STRONG");
     expect(screen.getByText("itálico").tagName).toBe("EM");
-    expect(screen.getByRole("link", { name: "link" }).getAttribute("href")).toBe(
-      "/termos",
-    );
+    expect(
+      screen.getByRole("link", { name: "link" }).getAttribute("href"),
+    ).toBe("/termos");
     expect(screen.getAllByRole("list")).toHaveLength(2);
     expect(screen.getByRole("columnheader", { name: "A" })).toBeDefined();
     expect(screen.getByRole("cell", { name: "c2" })).toBeDefined();
@@ -58,7 +60,9 @@ describe("renderMarkdown", () => {
   });
 
   it("opens an external link in a new tab", () => {
-    inRouter(<div>{renderMarkdown("Veja [ANPD](https://www.gov.br/anpd).")}</div>);
+    inRouter(
+      <div>{renderMarkdown("Veja [ANPD](https://www.gov.br/anpd).")}</div>,
+    );
 
     const link = screen.getByRole("link", { name: "ANPD" });
     expect(link.getAttribute("target")).toBe("_blank");
@@ -110,7 +114,9 @@ describe("the legal pages", () => {
     inRouter(<LegalLinks />);
 
     expect(
-      screen.getByRole("link", { name: "Política de Privacidade" }).getAttribute("href"),
+      screen
+        .getByRole("link", { name: "Política de Privacidade" })
+        .getAttribute("href"),
     ).toBe("/privacidade");
     expect(
       screen.getByRole("link", { name: "Termos de Uso" }).getAttribute("href"),

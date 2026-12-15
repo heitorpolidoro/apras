@@ -28,7 +28,9 @@ const LandingPage: React.FC = () => {
     <div className="min-h-screen bg-background text-foreground flex flex-col">
       {/* Header */}
       <header className="flex items-center justify-between px-6 py-4 border-b border-border">
-        <span className="text-xl font-bold tracking-tight">{t("landing.brand")}</span>
+        <span className="text-xl font-bold tracking-tight">
+          {t("landing.brand")}
+        </span>
         <Link
           to="/login"
           className="text-sm font-medium text-primary-text hover:underline"
@@ -89,7 +91,10 @@ const LandingPage: React.FC = () => {
               [
                 { key: "tasks", label: t("landing.previews.tabTasks") },
                 { key: "access", label: t("landing.previews.tabAccess") },
-                { key: "infractions", label: t("landing.previews.tabInfractions") },
+                {
+                  key: "infractions",
+                  label: t("landing.previews.tabInfractions"),
+                },
                 { key: "finance", label: t("landing.previews.tabFinance") },
               ] as const
             ).map(({ key, label }) => (
@@ -137,7 +142,9 @@ const LandingPage: React.FC = () => {
                 <span className="font-semibold text-sm">
                   {t("landing.previews.access.cardTitle")}
                 </span>
-                <p className="text-sm">{t("landing.previews.access.visitor")}</p>
+                <p className="text-sm">
+                  {t("landing.previews.access.visitor")}
+                </p>
                 <p className="text-muted-foreground text-sm">
                   {t("landing.previews.access.unit")}
                 </p>
@@ -173,7 +180,9 @@ const LandingPage: React.FC = () => {
                 <span className="font-semibold text-sm">
                   {t("landing.previews.finance.cardTitle")}
                 </span>
-                <p className="text-sm">{t("landing.previews.finance.progress")}</p>
+                <p className="text-sm">
+                  {t("landing.previews.finance.progress")}
+                </p>
                 <p className="text-muted-foreground text-sm">
                   {t("landing.previews.finance.budget")}
                 </p>

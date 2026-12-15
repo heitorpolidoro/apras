@@ -43,12 +43,7 @@ import type {
  * (APRAS-71 D4 sets the old row's `expires_at` to now).
  */
 type Terminal =
-  | "missingLink"
-  | "invalid"
-  | "expired"
-  | "used"
-  | "linked"
-  | "error";
+  "missingLink" | "invalid" | "expired" | "used" | "linked" | "error";
 
 const statusOf = (error: unknown): number | undefined =>
   (error as { response?: { status?: number } })?.response?.status;

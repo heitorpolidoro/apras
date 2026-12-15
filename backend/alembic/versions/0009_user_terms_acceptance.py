@@ -20,26 +20,27 @@ Revises: 0008_module_bundles_backfill
 Create Date: 2026-12-15 13:30:00.000000
 
 """
+
 from typing import Sequence, Union
 
-from alembic import op
 import sqlalchemy as sa
 
+from alembic import op
 
 # revision identifiers, used by Alembic.
-revision: str = '0009_user_terms_acceptance'
-down_revision: Union[str, Sequence[str], None] = '0008_module_bundles_backfill'
+revision: str = "0009_user_terms_acceptance"
+down_revision: Union[str, Sequence[str], None] = "0008_module_bundles_backfill"
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
 
 
 def upgrade() -> None:
-    op.add_column('user', sa.Column('terms_version', sa.String(), nullable=True))
-    op.add_column(
-        'user', sa.Column('terms_accepted_at', sa.DateTime(), nullable=True)
-    )
+    op.add_column("user", sa.Column(
+        "terms_version", sa.String(), nullable=True))
+    op.add_column("user", sa.Column(
+        "terms_accepted_at", sa.DateTime(), nullable=True))
 
 
 def downgrade() -> None:
-    op.drop_column('user', 'terms_accepted_at')
-    op.drop_column('user', 'terms_version')
+    op.drop_column("user", "terms_accepted_at")
+    op.drop_column("user", "terms_version")

@@ -33,7 +33,7 @@ O APRAS coleta apenas os dados que as funcionalidades usam. Nem todo condomínio
 
 - Nome completo, e-mail e **CPF** (obrigatórios no cadastro).
 - Telefone e endereço (opcionais).
-- Senha, armazenada apenas como *hash* criptográfico (bcrypt). Nem a equipe do APRAS consegue ver a sua senha.
+- Senha, armazenada apenas como _hash_ criptográfico (bcrypt). Nem a equipe do APRAS consegue ver a sua senha.
 - Condomínios dos quais você participa, perfis e permissões atribuídos, unidades às quais está vinculado.
 
 ### 2.2 Moradores (cadastrados pelo condomínio)
@@ -85,17 +85,17 @@ O CPF **não é exibido publicamente**, não é usado para consulta de crédito,
 
 Tratamos dados pessoais com as seguintes bases legais da LGPD:
 
-| Finalidade | Base legal |
-| --- | --- |
-| Criar e manter a sua conta, autenticar o acesso | Execução de contrato (art. 7º, V) |
+| Finalidade                                                                                       | Base legal                                                                                                                                                                               |
+| ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Criar e manter a sua conta, autenticar o acesso                                                  | Execução de contrato (art. 7º, V)                                                                                                                                                        |
 | Cadastro de moradores e unidades, comunicados, reservas, encomendas, administração do condomínio | Cumprimento de obrigação legal e regulatória do condomínio — Código Civil, arts. 1.331 a 1.358, e convenção condominial (art. 7º, II) — e legítimo interesse do condomínio (art. 7º, IX) |
-| Controle de visitantes e prestadores na portaria | Legítimo interesse na segurança dos moradores (art. 7º, IX) |
-| Assembleias e votações | Cumprimento de obrigação legal (art. 7º, II) — Código Civil e Lei nº 14.309/2022 |
-| Infrações, multas, defesas e contestações | Exercício regular de direitos em processo administrativo ou judicial (art. 7º, VI) e cumprimento da convenção (art. 7º, II) |
-| Registros financeiros e notas fiscais | Cumprimento de obrigação legal (art. 7º, II) |
-| Guarda dos registros de acesso à aplicação por 6 meses | Cumprimento de obrigação legal — Marco Civil da Internet, art. 15 (art. 7º, II) |
-| Segurança da plataforma e prevenção a fraudes | Legítimo interesse (art. 7º, IX) |
-| **Biometria facial** para acesso ao condomínio | **Consentimento específico e destacado** do titular (art. 11, I) |
+| Controle de visitantes e prestadores na portaria                                                 | Legítimo interesse na segurança dos moradores (art. 7º, IX)                                                                                                                              |
+| Assembleias e votações                                                                           | Cumprimento de obrigação legal (art. 7º, II) — Código Civil e Lei nº 14.309/2022                                                                                                         |
+| Infrações, multas, defesas e contestações                                                        | Exercício regular de direitos em processo administrativo ou judicial (art. 7º, VI) e cumprimento da convenção (art. 7º, II)                                                              |
+| Registros financeiros e notas fiscais                                                            | Cumprimento de obrigação legal (art. 7º, II)                                                                                                                                             |
+| Guarda dos registros de acesso à aplicação por 6 meses                                           | Cumprimento de obrigação legal — Marco Civil da Internet, art. 15 (art. 7º, II)                                                                                                          |
+| Segurança da plataforma e prevenção a fraudes                                                    | Legítimo interesse (art. 7º, IX)                                                                                                                                                         |
+| **Biometria facial** para acesso ao condomínio                                                   | **Consentimento específico e destacado** do titular (art. 11, I)                                                                                                                         |
 
 **Sobre a biometria facial:** o cadastro do seu rosto é **opcional**. O condomínio que usar esse recurso deve colher o seu consentimento de forma específica e oferecer **outro meio de acesso** (por exemplo, cartão, tag ou liberação pela portaria) a quem não quiser cadastrar a biometria. Você pode retirar o consentimento a qualquer momento, e a sua foto será removida do APRAS e do equipamento.
 
@@ -109,11 +109,11 @@ Os dados do seu condomínio ficam **isolados** dos dados de outros condomínios 
 
 Para funcionar, o APRAS usa os seguintes fornecedores (suboperadores), que tratam dados apenas para prestar o serviço contratado:
 
-| Fornecedor | Para quê | Onde |
-| --- | --- | --- |
-| Vercel Inc. | Hospedagem do site e da API; armazenamento de fotos e arquivos (Vercel Blob, privado) | Estados Unidos e outras regiões |
-| Neon (Databricks, Inc.) | Banco de dados PostgreSQL | [PREENCHER: região do banco, ex. us-east-1] |
-| Resend | Envio de e-mails transacionais (convites, redefinição de senha) | Estados Unidos |
+| Fornecedor              | Para quê                                                                              | Onde                                        |
+| ----------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------- |
+| Vercel Inc.             | Hospedagem do site e da API; armazenamento de fotos e arquivos (Vercel Blob, privado) | Estados Unidos e outras regiões             |
+| Neon (Databricks, Inc.) | Banco de dados PostgreSQL                                                             | [PREENCHER: região do banco, ex. us-east-1] |
+| Resend                  | Envio de e-mails transacionais (convites, redefinição de senha)                       | Estados Unidos                              |
 
 Como parte desses serviços fica fora do Brasil, há **transferência internacional de dados**, feita com base no art. 33 da LGPD e na Resolução CD/ANPD nº 19/2024, por meio das garantias contratuais oferecidas por esses fornecedores.
 
@@ -134,7 +134,7 @@ Ao fim do contrato com o condomínio, os dados dele são devolvidos (quando soli
 ## 8. Como protegemos os dados
 
 - Conexão sempre criptografada (HTTPS/TLS).
-- Senhas armazenadas apenas como *hash* (bcrypt) e regras mínimas de complexidade.
+- Senhas armazenadas apenas como _hash_ (bcrypt) e regras mínimas de complexidade.
 - Controle de acesso por perfis e permissões, com isolamento entre condomínios.
 - Histórico de alterações (trilha de auditoria) em tarefas, ocorrências e infrações.
 - Arquivos e fotos guardados em armazenamento privado.

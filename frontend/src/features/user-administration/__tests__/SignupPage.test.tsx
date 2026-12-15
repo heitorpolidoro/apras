@@ -144,7 +144,6 @@ describe("SignupPage", () => {
     });
   });
 
-
   it("refuses to submit until the terms are accepted", () => {
     render(
       <MemoryRouter>
@@ -171,9 +170,7 @@ describe("SignupPage", () => {
     // handler's guard: the second line of the same rule.
     fireEvent.submit(screen.getByRole("button", { name: /Cadastrar/i }));
 
-    expect(
-      screen.getByText(/precisa aceitar os Termos de Uso/i),
-    ).toBeDefined();
+    expect(screen.getByText(/precisa aceitar os Termos de Uso/i)).toBeDefined();
     expect(apiClient.post).not.toHaveBeenCalled();
   });
   it("shows string error detail from API on failure", async () => {

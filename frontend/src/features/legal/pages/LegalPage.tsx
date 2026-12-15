@@ -65,7 +65,9 @@ export const TermsOfUsePage: React.FC = () => (
 export const LegalLinks: React.FC<{ className?: string }> = ({ className }) => {
   const { t } = useTranslation();
   return (
-    <p className={className ?? "mt-6 text-center text-xs text-muted-foreground"}>
+    <p
+      className={className ?? "mt-6 text-center text-xs text-muted-foreground"}
+    >
       <Link to="/privacidade" className="hover:underline">
         {t("legal.privacyLink")}
       </Link>
