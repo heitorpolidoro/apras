@@ -694,4 +694,4 @@ def test_a_new_account_records_the_accepted_terms_version(
         select(User).where(User.email == "comaceite@example.com")
     ).one()
     assert created.terms_version == TERMS_VERSION
-    assert created.terms_accepted_at is not None
+    assert created.terms_accepted_at == only_invitation(session).accepted_at

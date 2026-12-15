@@ -38,6 +38,7 @@ from app.models.user import User
 from app.schemas.user import UserCreate
 
 if TYPE_CHECKING:  # pragma: no cover
+    from datetime import datetime
     from uuid import UUID
 
 #: ``secrets.token_urlsafe(32)`` is 32 random bytes -- 256 bits of entropy,
@@ -243,6 +244,7 @@ class InvitationService:
                 cpf=cpf,
                 password=password,
                 accept_terms=accept_terms,
+                now=now,
             )
         else:
             user.is_active = True
@@ -270,6 +272,7 @@ class InvitationService:
         cpf: str | None,
         password: str | None,
         accept_terms: bool,
+        now: datetime,
     ) -> User:
         missing = [
             name
@@ -316,7 +319,9 @@ class InvitationService:
             hashed_password=security.get_password_hash(account.password),
             is_active=True,
             terms_version=TERMS_VERSION,
-            terms_accepted_at=clock.db_now(),
+            # The same instant as `invitation.accepted_at`: one acceptance,
+            # one timestamp.
+            terms_accepted_at=now,
         )
         session.add(user)
         session.flush()
