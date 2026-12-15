@@ -18,6 +18,19 @@ interface LegalPageProps {
  * texts (LGPD), and a translation would be a second text with its own legal
  * meaning. Only the page furniture goes through i18n.
  */
+/** The page's top bar: the app name and both documents. */
+const LegalHeader: React.FC = () => {
+  const { t } = useTranslation();
+  return (
+    <header className="mb-6 flex items-center justify-between text-sm">
+      <Link to="/" className="font-bold text-primary-text">
+        {t("common.appName")}
+      </Link>
+      <LegalLinks className="flex gap-4 text-muted-foreground" />
+    </header>
+  );
+};
+
 const LegalPage: React.FC<LegalPageProps> = ({ source, titleKey }) => {
   const { t } = useTranslation();
 
@@ -32,19 +45,7 @@ const LegalPage: React.FC<LegalPageProps> = ({ source, titleKey }) => {
   return (
     <div className="min-h-screen bg-muted/30 px-4 py-8">
       <div className="mx-auto w-full max-w-3xl">
-        <div className="mb-6 flex items-center justify-between text-sm">
-          <Link to="/" className="font-bold text-primary-text">
-            {t("common.appName")}
-          </Link>
-          <nav className="flex gap-4 text-muted-foreground">
-            <Link to="/privacidade" className="hover:underline">
-              {t("legal.privacyLink")}
-            </Link>
-            <Link to="/termos" className="hover:underline">
-              {t("legal.termsLink")}
-            </Link>
-          </nav>
-        </div>
+        <LegalHeader />
         <article className="rounded-xl border bg-card p-6 text-sm text-foreground shadow-sm sm:p-10">
           {renderMarkdown(source)}
         </article>
